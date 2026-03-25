@@ -7,6 +7,15 @@ const PORT = 8080;
 
 app.use(cors());
 
+
+app.get("/", (req, res) => {
+  try {
+    res.status(200).json({ message: "Welcome to the Supply backend" });
+  } catch (error) {
+    res.status(500).json({ message: "Something went wrong,try again" });
+  }
+});
+
 app.get('/search', (req, res) => {
   const { q, category, minPrice, maxPrice } = req.query;
 
